@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../widgets/widgets.dart';
 import 'reports.dart';
 import 'orders/my_orders_screen.dart';
+import 'owner_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -116,6 +117,14 @@ class _FormPageState extends State<_Form> {
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => MyOrdersScreen()),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.admin_panel_settings),
+            title: Text('إدارة المكتبة'),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => OwnerScreen()),
             ),
           ),
           ListTile(
