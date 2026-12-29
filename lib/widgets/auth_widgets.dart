@@ -4,7 +4,6 @@ Color ink = Color(0xFF1A0E08);
 Color amber = Color(0xFFE0A458);
 Color paper = Color(0xFFF5E6CC);
 
-
 String authImage = 'images/login_bg.webp';
 
 Widget authBackground(BuildContext context, Widget child) {
@@ -40,7 +39,7 @@ InputDecoration authField(String label, IconData icon) {
     prefixIcon: Icon(icon, color: amber),
     filled: true,
     fillColor: Colors.black45,
-    border: OutlineInputBorder(),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
   );
 }
 

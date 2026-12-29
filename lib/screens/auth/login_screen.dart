@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'auth_widgets.dart';
+import '../../widgets/auth_widgets.dart';
 import 'register_screen.dart';
-import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   LoginScreen({super.key});
@@ -25,10 +24,7 @@ class LoginScreenState extends State<LoginScreen> {
     });
     await Future.delayed(Duration(seconds: 1));
     if (!mounted) return;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => HomeScreen()),
-    );
+    Navigator.pushReplacementNamed(context, '/home');
   }
 
   @override
@@ -50,12 +46,12 @@ class LoginScreenState extends State<LoginScreen> {
                 if (value!.length != 10 ||
                     !value.startsWith('09') ||
                     int.tryParse(value) == null) {
-                  return 'رقم الموبايل غير صحيح';
+                  return 'ادخل رقم موبايل يبدأ ب 09';
                 }
-                
+                return null;
               },
             ),
-            SizedBox(height: 14),
+            SizedBox(height: 15),
             TextFormField(
               controller: password,
               obscureText: hidden,
@@ -68,14 +64,14 @@ class LoginScreenState extends State<LoginScreen> {
                   ),
                   onPressed: () {
                     setState(() {
-                      hidden = !hidden; 
+                      hidden = !hidden;
                     });
                   },
                 ),
               ),
               validator: (value) {
                 if (value!.length < 8) return '8 محارف على الأقل';
-                
+                return null;
               },
             ),
             SizedBox(height: 24),

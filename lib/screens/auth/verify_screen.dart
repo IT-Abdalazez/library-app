@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'auth_widgets.dart';
+
+import '../../widgets/auth_widgets.dart';
 
 class VerifyScreen extends StatefulWidget {
   final String phone;
@@ -21,9 +22,8 @@ class VerifyScreenState extends State<VerifyScreen> {
       });
       return;
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('تم تأكيد رقمك، سجّل دخولك')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('تم تأكيد رقمك، سجّل دخولك')));
     Navigator.popUntil(context, (route) => route.isFirst);
   }
 
@@ -34,8 +34,13 @@ class VerifyScreenState extends State<VerifyScreen> {
       Column(
         children: [
           Text('تأكيد الرقم', style: TextStyle(color: paper, fontSize: 30)),
-          Text('دخّل الرمز المرسل على ${widget.phone}',
-              style: TextStyle(color: paper)),
+
+          SizedBox(height: 14),
+
+          Text(
+            'دخّل الرمز المرسل إلى ${widget.phone}',
+            style: TextStyle(color: paper),
+          ),
           SizedBox(height: 24),
           TextField(
             controller: code,
@@ -43,8 +48,10 @@ class VerifyScreenState extends State<VerifyScreen> {
             maxLength: 6,
             textAlign: TextAlign.center,
             style: TextStyle(color: paper, fontSize: 24),
-            decoration: authField('رمز التحقق', Icons.sms)
-                .copyWith(errorText: error),
+            decoration: authField(
+              'رمز التحقق',
+              Icons.sms,
+            ).copyWith(errorText: error),
           ),
           SizedBox(height: 14),
           authButton('تأكيد', false, verify),

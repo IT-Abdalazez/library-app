@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import 'auth_widgets.dart';
+import '../../widgets/auth_widgets.dart';
 import 'verify_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -21,7 +20,9 @@ class RegisterScreenState extends State<RegisterScreen> {
     if (!formKey.currentState!.validate()) return;
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => VerifyScreen(phone: phone.text)),
+      MaterialPageRoute(
+        builder: (context) => VerifyScreen(phone: phone.text),
+      ),
     );
   }
 
@@ -41,6 +42,7 @@ class RegisterScreenState extends State<RegisterScreen> {
               decoration: authField('الاسم', Icons.person),
               validator: (value) {
                 if (value!.trim().length < 3) return 'اكتب اسمك';
+                return null;
               },
             ),
             SizedBox(height: 14),
@@ -50,9 +52,12 @@ class RegisterScreenState extends State<RegisterScreen> {
               style: TextStyle(color: paper),
               decoration: authField('رقم الموبايل', Icons.phone),
               validator: (value) {
-                if (value!.length != 10 || !value.startsWith('09')) {
+                if (value!.length != 10 ||
+                    !value.startsWith('09') ||
+                    int.tryParse(value) == null) {
                   return 'رقم الموبايل غير صحيح';
                 }
+                return null;
               },
             ),
             SizedBox(height: 14),
@@ -63,6 +68,7 @@ class RegisterScreenState extends State<RegisterScreen> {
               decoration: authField('كلمة السر', Icons.lock),
               validator: (value) {
                 if (value!.length < 8) return '8 محارف على الأقل';
+                return null;
               },
             ),
             SizedBox(height: 14),
@@ -72,7 +78,8 @@ class RegisterScreenState extends State<RegisterScreen> {
               style: TextStyle(color: paper),
               decoration: authField('تأكيد كلمة السر', Icons.lock),
               validator: (value) {
-                if (value != password) return 'كلمتا السر غير متطابقتين';
+                if (value != password.text) return 'كلمتا السر غير متطابقتين';
+                return null;
               },
             ),
             SizedBox(height: 24),
@@ -81,10 +88,8 @@ class RegisterScreenState extends State<RegisterScreen> {
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: Text(
-                'عندك حساب؟ سجّل دخولك',
-                style: TextStyle(color: paper),
-              ),
+              child: Text('عندك حساب؟ سجّل دخولك',
+                  style: TextStyle(color: paper)),
             ),
           ],
         ),

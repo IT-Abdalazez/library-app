@@ -1,18 +1,32 @@
 import 'package:flutter/material.dart';
-import 'auth_widgets.dart';
+import '../../widgets/auth_widgets.dart';
+import 'cart.dart';
+import 'my_orders_screen.dart';
 
 class OrderRequestScreen extends StatefulWidget {
-  OrderRequestScreen({super.key});
+  final String bookTitle;
+
+  OrderRequestScreen({super.key, required this.bookTitle});
 
   @override
   State<OrderRequestScreen> createState() => OrderRequestScreenState();
 }
 
 class OrderRequestScreenState extends State<OrderRequestScreen> {
-  List<String> books = ['الأيام', 'موسم الهجرة إلى الشمال'];
-  Map<String, DateTime> dates = {};
   final location = TextEditingController();
   final payment = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    if (!cart.contains(widget.bookTitle)) {
+      cart.add(widget.bookTitle);
+    }
+  }
+
+  String formatDate(DateTime date) {
+    return '${date.day}/${date.month}/${date.year}';
+  }
 
   void showMessage(String text) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -22,7 +36,7 @@ class OrderRequestScreenState extends State<OrderRequestScreen> {
     DateTime tomorrow = DateTime.now().add(Duration(days: 1));
     DateTime? date = await showDatePicker(
       context: context,
-      initialDate: dates[book] ?? tomorrow,
+      initialDate: tomorrow,
       firstDate: tomorrow,
       lastDate: tomorrow.add(Duration(days: 60)),
     );
@@ -34,15 +48,24 @@ class OrderRequestScreenState extends State<OrderRequestScreen> {
   }
 
   void sendOrder() {
-    if (books.isEmpty) {
-      showMessage('ما في كتب بالطلب');
-    } else if (books.any((book) => dates[book] == null)) {
+    if (cart.isEmpty) {
+      showMessage('السلة فارغة');
+    } else if (cart.any((book) => dates[book] == null)) {
       showMessage('حدّد تاريخ الإرجاع لكل كتاب');
     } else if (location.text.isEmpty || payment.text.isEmpty) {
-      showMessage('عبّي العنوان ومعلومات الدفع');
+      showMessage('ضع العنوان ومعلومات الدفع');
     } else {
-      showMessage('انبعت طلبك، بانتظار الموافقة');
-      Navigator.pop(context);
+      String books = '';
+      for (String book in cart) {
+        books += '$book (الإرجاع ${formatDate(dates[book]!)})\n';
+      }
+      orders.add({'books': books.trim(), 'status': 'قيد التحضير'});
+      cart.clear();
+      dates.clear();
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => MyOrdersScreen()),
+      );
     }
   }
 
@@ -53,7 +76,7 @@ class OrderRequestScreenState extends State<OrderRequestScreen> {
       child: Scaffold(
         backgroundColor: ink,
         appBar: AppBar(
-          title: Text('طلب استعارة'),
+          title: Text('سلة الاستعارة'),
           backgroundColor: ink,
           foregroundColor: paper,
         ),
@@ -61,14 +84,14 @@ class OrderRequestScreenState extends State<OrderRequestScreen> {
           padding: EdgeInsets.all(16),
           child: Column(
             children: [
-              for (String book in books)
+              for (String book in cart)
                 Card(
                   child: ListTile(
                     title: Text(book),
                     subtitle: Text(
                       dates[book] == null
                           ? 'اكبس لتحدد تاريخ الإرجاع'
-                          : 'الإرجاع: ${dates[book]!.day}/${dates[book]!.month}/${dates[book]!.year}',
+                          : 'الإرجاع: ${formatDate(dates[book]!)}',
                     ),
                     onTap: () {
                       pickDate(book);
@@ -77,13 +100,19 @@ class OrderRequestScreenState extends State<OrderRequestScreen> {
                       icon: Icon(Icons.close),
                       onPressed: () {
                         setState(() {
-                          books.remove(book);
+                          cart.remove(book);
+                          dates.remove(book);
                         });
                       },
                     ),
                   ),
                 ),
-              SizedBox(height: 14),
+              TextButton(
+                onPressed: () {
+                 Navigator.popUntil(context, (route) => route.isFirst);
+                },
+                child: Text('إضافة كتاب آخر', style: TextStyle(color: amber)),
+              ),
               TextField(
                 controller: location,
                 style: TextStyle(color: paper),
