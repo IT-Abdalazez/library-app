@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/auth_api.dart';
 import '../../widgets/auth_widgets.dart';
 import 'register_screen.dart';
 
@@ -21,13 +22,22 @@ class LoginScreenState extends State<LoginScreen> {
 
   void login() async {
     if (!formKey.currentState!.validate()) return;
-    setState(() {
-      loading = true;
-    });
-    await Future.delayed(Duration(seconds: 1));
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('loggedIn', true);
+    setState(() => loading = true);
+    String? error;
+    try {
+      final ok = await apiLogin(phone.text.trim(), password.text);
+      if (!ok) error = 'الرقم أو كلمة السر غلط';
+    } catch (e) {
+      debugPrint('login error: $e');
+      error = 'ما قدرنا نتصل بالسيرفر';
+    }
     if (!mounted) return;
+    setState(() => loading = false);
+    if (error != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error)));
+      return;
+    }
     Navigator.pushReplacementNamed(context, '/home');
   }
 
