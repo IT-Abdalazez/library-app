@@ -7,6 +7,7 @@ import '../widgets/widgets.dart';
 import 'reports.dart';
 import 'orders/my_orders_screen.dart';
 import 'owner_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -71,11 +72,12 @@ class _FormPageState extends State<_Form> {
             child: Text('إلغاء'),
           ),
           TextButton(
-            onPressed: () => Navigator.pushNamedAndRemoveUntil(
-              context,
-              '/login',
-              (route) => false,
-            ),
+           onPressed: () async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.remove('loggedIn');
+  if (!context.mounted) return;
+  Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+},
             child: Text('خروج'),
           ),
         ],

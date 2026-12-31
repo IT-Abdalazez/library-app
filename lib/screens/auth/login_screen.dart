@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../widgets/auth_widgets.dart';
 import 'register_screen.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 class LoginScreen extends StatefulWidget {
   LoginScreen({super.key});
 
@@ -23,6 +25,8 @@ class LoginScreenState extends State<LoginScreen> {
       loading = true;
     });
     await Future.delayed(Duration(seconds: 1));
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('loggedIn', true);
     if (!mounted) return;
     Navigator.pushReplacementNamed(context, '/home');
   }

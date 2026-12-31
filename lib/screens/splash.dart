@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -22,7 +23,11 @@ class _SplashState extends State<SplashScreen> {
       appState.loadFavorites().catchError((_) {}),
       Future.delayed(const Duration(seconds: 1)),
     ]);
-    if (mounted) Navigator.pushReplacementNamed(context, '/login');
+   final prefs = await SharedPreferences.getInstance();
+final loggedIn = prefs.getBool('loggedIn') ?? false;
+if (mounted) {
+  Navigator.pushReplacementNamed(context, loggedIn ? '/home' : '/login');
+}
   }
 
   @override
