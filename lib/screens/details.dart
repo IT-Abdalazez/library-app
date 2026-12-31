@@ -3,8 +3,7 @@ import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
 import '../widgets/widgets.dart';
-import 'orders/order_request_screen.dart';
-
+import 'orders/cart.dart';
 class DetailsScreen extends StatelessWidget {
   final Book book;
   const DetailsScreen(this.book, {super.key});
@@ -15,7 +14,7 @@ class DetailsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(actions: [FavoriteButton(book.id)]),
       body: ListView(padding: const EdgeInsets.all(20), children: [
-        const Icon(Icons.menu_book, size: 120, color: AppColors.primary),
+        const Icon(Icons.menu_book, size: 120, color: Color(0xFF1F4D3A)),
         Text(book.title, style: t.headlineMedium),
         Text(book.author, style: t.titleMedium),
         ListTile(title: Text(context.tr('price')), trailing: Text(book.price.toStringAsFixed(0))),
@@ -27,13 +26,13 @@ class DetailsScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.all(16),
         child: AppButton(context.tr('borrow'),
-            onPressed: book.quantity == 0
-                ? null
-                : () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) =>
-                            OrderRequestScreen(bookTitle: book.title)))),
+           onPressed: book.quantity == 0
+    ? null
+    : () {
+        if (!cart.contains(book.title)) cart.add(book.title);
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('انضاف على السلة')));
+      }),
       ),
     );
   }

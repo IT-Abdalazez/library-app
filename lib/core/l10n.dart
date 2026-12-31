@@ -17,6 +17,7 @@ const _strings = <String, List<String>>{
   'available': ['الكمية المتوفرة', 'Available'],
   'description': ['الوصف', 'Description'],
   'borrow': ['استعارة الكتاب', 'Borrow book'],
+  'cart': ['السلة', 'Cart'],
   'soon': ['طلب الاستعارة غير مربوط بعد', 'Borrowing is not connected yet'],
   'name': ['الاسم', 'Name'],
   'phone': ['رقم الموبايل', 'Mobile number'],

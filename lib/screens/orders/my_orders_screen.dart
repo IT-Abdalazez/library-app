@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../widgets/auth_widgets.dart';
 import 'cart.dart';
 
@@ -17,15 +18,10 @@ class MyOrdersScreenState extends State<MyOrdersScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: ink,
-        appBar: AppBar(
-          title: Text('طلباتي'),
-          backgroundColor: ink,
-          foregroundColor: paper,
-        ),
+        appBar: AppBar(title: Text('طلباتي')),
         body: orders.isEmpty
             ? Center(
-                child: Text('ما عندك طلبات', style: TextStyle(color: paper)),
+                child: Text('ما عندك طلبات', style: TextStyle(color: black)),
               )
             : ListView.builder(
                 padding: EdgeInsets.all(16),

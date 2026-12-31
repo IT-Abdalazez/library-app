@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-Color ink = Color(0xFF1A0E08);
-Color amber = Color(0xFFE0A458);
+Color black = Color(0xFF1A0E08);
+Color khramane = Color(0xFFE0A458);
 Color paper = Color(0xFFF5E6CC);
 
 String authImage = 'images/login_bg.webp';
@@ -10,7 +10,7 @@ Widget authBackground(BuildContext context, Widget child) {
   return Directionality(
     textDirection: TextDirection.rtl,
     child: Scaffold(
-      backgroundColor: ink,
+      backgroundColor: black,
       body: Container(
         width: double.infinity,
         height: double.infinity,
@@ -36,9 +36,9 @@ InputDecoration authField(String label, IconData icon) {
   return InputDecoration(
     labelText: label,
     labelStyle: TextStyle(color: paper),
-    prefixIcon: Icon(icon, color: amber),
+    prefixIcon: Icon(icon, color: khramane),
     filled: true,
-    fillColor: Colors.black45,
+    fillColor: Colors.black38,
     border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
   );
 }
@@ -49,8 +49,8 @@ Widget authButton(String text, bool loading, VoidCallback onPressed) {
     height: 50,
     child: ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: amber,
-        foregroundColor: ink,
+        backgroundColor: Color(0xFF1F4D3A),
+        foregroundColor: paper,
       ),
       onPressed: loading ? null : onPressed,
       child: loading ? CircularProgressIndicator() : Text(text),
