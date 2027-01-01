@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import '../data/repository.dart';
+import '../data/api_repository.dart';
 
 /// Swap MockRepository with your API implementation here.
-final LibraryRepository repo = MockRepository();
+final LibraryRepository repo = ApiRepository();
 final appState = AppState();
 
 class AppState extends ChangeNotifier {
