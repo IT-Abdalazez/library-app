@@ -8,7 +8,7 @@ String authImage = 'images/login_bg.webp';
 
 Widget authBackground(BuildContext context, Widget child) {
   return Directionality(
-    textDirection: TextDirection.rtl,
+    textDirection:  Directionality.of(context),
     child: Scaffold(
       backgroundColor: black,
       body: Container(

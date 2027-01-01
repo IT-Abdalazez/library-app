@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../widgets/auth_widgets.dart';
-import 'verify_screen.dart';
+import '../../data/auth_api.dart';
 
 class RegisterScreen extends StatefulWidget {
   RegisterScreen({super.key});
@@ -16,14 +17,29 @@ class RegisterScreenState extends State<RegisterScreen> {
   final password = TextEditingController();
   final confirm = TextEditingController();
 
-  void register() {
-    if (!formKey.currentState!.validate()) return;
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => VerifyScreen(phone: phone.text),
-      ),
+  bool loading = false;
+
+  void register() async {
+    if (loading || !formKey.currentState!.validate()) return;
+    setState(() => loading = true);
+    String? error;
+    try {
+      error = await apiRegister(
+        name.text.trim(),
+        phone.text.trim(),
+        password.text,
+        confirm.text,
+      );
+    } catch (e) {
+      debugPrint('register error: $e');
+      error = 'noServer';
+    }
+    if (!mounted) return;
+    setState(() => loading = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error ?? 'تم إنشاء الحساب، سجّل دخولك')),
     );
+    if (error == null) Navigator.pop(context);
   }
 
   @override
@@ -83,13 +99,15 @@ class RegisterScreenState extends State<RegisterScreen> {
               },
             ),
             SizedBox(height: 24),
-            authButton('إنشاء حساب', false, register),
+            authButton('إنشاء حساب', loading, register),
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: Text('عندك حساب؟ سجّل دخولك',
-                  style: TextStyle(color: paper)),
+              child: Text(
+                'عندك حساب؟ سجّل دخولك',
+                style: TextStyle(color: paper),
+              ),
             ),
           ],
         ),

@@ -7,6 +7,7 @@ import '../widgets/widgets.dart';
 import 'reports.dart';
 import 'orders/my_orders_screen.dart';
 import 'owner_screen.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -72,12 +73,16 @@ class _FormPageState extends State<_Form> {
             child: Text('إلغاء'),
           ),
           TextButton(
-           onPressed: () async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.remove('loggedIn');
-  if (!context.mounted) return;
-  Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
-},
+            onPressed: () async {
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.remove('loggedIn');
+              if (!context.mounted) return;
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/login',
+                (route) => false,
+              );
+            },
             child: Text('خروج'),
           ),
         ],
@@ -115,7 +120,7 @@ class _FormPageState extends State<_Form> {
           ),
           ListTile(
             leading: const Icon(Icons.receipt_long),
-            title: Text('طلباتي'),
+            title: Text(context.tr('myOrders')),
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => MyOrdersScreen()),
@@ -131,7 +136,7 @@ class _FormPageState extends State<_Form> {
           ),
           ListTile(
             leading: const Icon(Icons.logout),
-            title: Text('تسجيل الخروج'),
+            title: Text(context.tr('logout')),
             onTap: logout,
           ),
           if (widget.user.isOwner)

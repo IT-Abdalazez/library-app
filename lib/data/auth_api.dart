@@ -22,3 +22,24 @@ Future<bool> apiLogin(String phone, String password) async {
   await storage.write(key: 'token', value: data['Token']);
   return true;
 }
+Future<String?> apiRegister(
+    String name, String phone, String password, String confirm) async {
+  final res = await http.post(
+    Uri.parse('$baseUrl/register'),
+    headers: {'Accept': 'application/json'},
+    body: {
+      'name': name,
+      'phone': phone,
+      'password': password,
+      'password_confirmation': confirm,
+    },
+  ).timeout(const Duration(seconds: 10));
+
+  if (res.statusCode == 201) return null;
+  if (res.statusCode == 422) {
+    final errors = jsonDecode(res.body)['errors'];
+    if (errors['phone'] != null) return 'رقم الموبايل مستخدم أو غير صحيح';
+    return 'تأكد من البيانات';
+  }
+  throw Exception('HTTP ${res.statusCode}');
+}
