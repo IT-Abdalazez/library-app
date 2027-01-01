@@ -7,6 +7,7 @@ import '../widgets/widgets.dart';
 import 'reports.dart';
 import 'orders/my_orders_screen.dart';
 import 'owner_screen.dart';
+import '../data/auth_api.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -65,15 +66,20 @@ class _FormPageState extends State<_Form> {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text('تسجيل الخروج'),
-        content: Text('متأكد بدك تطلع من حسابك؟'),
+        title: Text(context.tr('logout')),
+        content: Text(context.tr('logoutConfirm')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text('إلغاء'),
+            child: Text(context.tr('cancel')),
           ),
           TextButton(
             onPressed: () async {
+              try {
+                await apiLogout();
+              } catch (e) {
+                debugPrint('logout error: $e');
+              }
               final prefs = await SharedPreferences.getInstance();
               await prefs.remove('loggedIn');
               if (!context.mounted) return;
@@ -83,7 +89,7 @@ class _FormPageState extends State<_Form> {
                 (route) => false,
               );
             },
-            child: Text('خروج'),
+            child: Text(context.tr('exit')),
           ),
         ],
       ),

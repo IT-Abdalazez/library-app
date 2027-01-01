@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../widgets/auth_widgets.dart';
 import '../../data/auth_api.dart';
+import '../../core/l10n.dart';
 
 class RegisterScreen extends StatefulWidget {
   RegisterScreen({super.key});
@@ -37,7 +38,7 @@ class RegisterScreenState extends State<RegisterScreen> {
     if (!mounted) return;
     setState(() => loading = false);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(error ?? 'تم إنشاء الحساب، سجّل دخولك')),
+      SnackBar(content: Text(context.tr(error ?? 'accountCreated'))),
     );
     if (error == null) Navigator.pop(context);
   }
@@ -50,14 +51,17 @@ class RegisterScreenState extends State<RegisterScreen> {
         key: formKey,
         child: Column(
           children: [
-            Text('حساب جديد', style: TextStyle(color: paper, fontSize: 30)),
+            Text(
+              context.tr('newAccount'),
+              style: TextStyle(color: paper, fontSize: 30),
+            ),
             SizedBox(height: 24),
             TextFormField(
               controller: name,
               style: TextStyle(color: paper),
-              decoration: authField('الاسم', Icons.person),
+              decoration: authField(context.tr('name'), Icons.person),
               validator: (value) {
-                if (value!.trim().length < 3) return 'اكتب اسمك';
+                if (value!.trim().length < 3) return context.tr('enterName');
                 return null;
               },
             ),
@@ -66,12 +70,12 @@ class RegisterScreenState extends State<RegisterScreen> {
               controller: phone,
               keyboardType: TextInputType.phone,
               style: TextStyle(color: paper),
-              decoration: authField('رقم الموبايل', Icons.phone),
+              decoration: authField(context.tr('phone'), Icons.phone),
               validator: (value) {
                 if (value!.length != 10 ||
                     !value.startsWith('09') ||
                     int.tryParse(value) == null) {
-                  return 'رقم الموبايل غير صحيح';
+                  return context.tr('badPhone');
                 }
                 return null;
               },
@@ -81,9 +85,9 @@ class RegisterScreenState extends State<RegisterScreen> {
               controller: password,
               obscureText: true,
               style: TextStyle(color: paper),
-              decoration: authField('كلمة السر', Icons.lock),
+              decoration: authField(context.tr('password'), Icons.lock),
               validator: (value) {
-                if (value!.length < 8) return '8 محارف على الأقل';
+                if (value!.length < 8) return context.tr('min8');
                 return null;
               },
             ),
@@ -92,20 +96,22 @@ class RegisterScreenState extends State<RegisterScreen> {
               controller: confirm,
               obscureText: true,
               style: TextStyle(color: paper),
-              decoration: authField('تأكيد كلمة السر', Icons.lock),
+              decoration: authField(context.tr('confirmPassword'), Icons.lock),
               validator: (value) {
-                if (value != password.text) return 'كلمتا السر غير متطابقتين';
+                if (value != password.text) {
+                  return context.tr('passwordMismatch');
+                }
                 return null;
               },
             ),
             SizedBox(height: 24),
-            authButton('إنشاء حساب', loading, register),
+            authButton(context.tr('createAccount'), loading, register),
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
               },
               child: Text(
-                'عندك حساب؟ سجّل دخولك',
+                context.tr('haveAccount'),
                 style: TextStyle(color: paper),
               ),
             ),

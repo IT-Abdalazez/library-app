@@ -43,3 +43,20 @@ Future<String?> apiRegister(
   }
   throw Exception('HTTP ${res.statusCode}');
 }
+
+Future<void> apiLogout() async {
+  final token = await storage.read(key: 'token');
+  try {
+    if (token != null) {
+      await http.post(
+        Uri.parse('$baseUrl/logout'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      ).timeout(const Duration(seconds: 10));
+    }
+  } finally {
+    await storage.delete(key: 'token');
+  }
+}

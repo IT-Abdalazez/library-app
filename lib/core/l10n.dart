@@ -144,6 +144,15 @@ const _strings = <String, List<String>>{
   'addedName': ['تمت إضافة', 'Added'],
   'wrongLogin': ['الرقم أو كلمة السر غلط', 'Wrong number or password'],
   'noServer': ['ما قدرنا نتصل بالسيرفر', 'Could not connect to the server'],
+  'accountCreated': [
+    'تم إنشاء الحساب، سجّل دخولك',
+    'Account created, please log in',
+  ],
+  'رقم الموبايل مستخدم أو غير صحيح': [
+    'رقم الموبايل مستخدم أو غير صحيح',
+    'Mobile number is already used or invalid',
+  ],
+  'تأكد من البيانات': ['تأكد من البيانات', 'Check your information'],
 };
 
 extension Tr on BuildContext {
